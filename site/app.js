@@ -1,3 +1,7 @@
+import { hasModernArxivId, toBibtex } from "./bibtex.js";
+
+const JABREF_URL = "http://localhost:23119";
+const JABREF_GROUP = "Preprint";
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const MATH_OPTIONS = {
   delimiters: [
@@ -130,6 +134,46 @@ function buildDateTree(entries, selectedDates) {
   }
 }
 
+async function jabrefFetch(path, contentType, body) {
+  const response = await fetch(`${JABREF_URL}/${path}`, { method: "POST", headers: { "Content-Type": contentType }, body });
+  if (!response.ok) throw new Error(`JabRef returned ${response.status}`);
+  return response;
+}
+
+async function findInJabref(arxivId) {
+  const body = JSON.stringify({ queries: [`eprint=${arxivId}`] });
+  const response = await jabrefFetch("libraries:query", "application/json", body);
+  return (await response.json()).results[0].matches[0]?.entryId;
+}
+
+export async function addToJabref(paper, pollDelay = 500) {
+  const existing = await findInJabref(paper.arxiv_id);
+  if (existing) return `In library: ${existing}`;
+  await jabrefFetch(`libraries/current/entries?group=${encodeURIComponent(JABREF_GROUP)}`, "application/x-bibtex", toBibtex(paper));
+  // JabRef replies before it imports, so look the paper up to confirm that it arrived.
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    await new Promise(resolve => setTimeout(resolve, pollDelay));
+    const added = await findInJabref(paper.arxiv_id);
+    if (added) return `Added: ${added}`;
+  }
+  return "Sent; check JabRef";
+}
+
+function actionButton(label, action, failure) {
+  const button = element("button", { type: "button", className: "paper-action" }, label);
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    try {
+      button.textContent = await action();
+    } catch (error) {
+      console.error(error);
+      button.textContent = failure;
+    }
+    button.disabled = false;
+  });
+  return button;
+}
+
 const state = { entries: [], papers: [], selectedDates: new Set() };
 const status = message => document.querySelector("#status").textContent = message;
 
@@ -190,6 +234,17 @@ function render() {
     renderMath(abstract);
     article.append(badges, abstract);
     if (paper.COMMENT) article.append(element("p", { className: "comment" }, paper.COMMENT));
+    if (hasModernArxivId(paper)) {
+      const actions = element("div", { className: "paper-actions" });
+      actions.append(
+        actionButton("Add to JabRef", () => addToJabref(paper), "JabRef not reachable; retry"),
+        actionButton("Copy BibTeX", async () => {
+          await navigator.clipboard.writeText(toBibtex(paper));
+          return "Copied";
+        }, "Copy failed"),
+      );
+      article.append(actions);
+    }
     fragment.append(article);
   }
   container.replaceChildren(fragment);

@@ -74,7 +74,7 @@ def get_papers_from_arxiv_api(
         abstract = normalize_whitespace(entry.find("{http://www.w3.org/2005/Atom}summary").text)
         authors = [latex_text_to_unicode(normalize_whitespace(author.find("{http://www.w3.org/2005/Atom}name").text)) for author in entry.findall("{http://www.w3.org/2005/Atom}author")]
 
-        new_paper = Paper(authors=authors, title=title, abstract=abstract, arxiv_id=arxiv_id)
+        new_paper = Paper(authors=authors, title=title, abstract=abstract, arxiv_id=arxiv_id, primary_category=paper_area)
         paper_list.append(new_paper)
 
     print(f"{len(paper_list)} papers left for {area}")
@@ -149,7 +149,7 @@ def get_papers_from_arxiv_rss(
         arxiv_id = paper.link.split("/")[-1].split("v")[0]
 
         # make a new paper
-        new_paper = Paper(authors=authors, title=title, abstract=abstract, arxiv_id=arxiv_id)
+        new_paper = Paper(authors=authors, title=title, abstract=abstract, arxiv_id=arxiv_id, primary_category=paper_area)
         paper_list.append(new_paper)
 
     print(f"{len(paper_list)} papers left for {area}")
