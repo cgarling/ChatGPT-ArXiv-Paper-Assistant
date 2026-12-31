@@ -1,4 +1,5 @@
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+export const JABREF_GROUP = "Preprint";
 const GROUP_AUTHOR = /\b(collaborations?|consortium|team|survey|group)\b/i;
 const NAME_SUFFIX = /^(jr\.?|sr\.?|ii|iii|iv)$/i;
 
@@ -57,6 +58,8 @@ export function toBibtex(paper) {
     archiveprefix: "arXiv",
     doi: `10.48550/arXiv.${arxivId}`,
     eprint: arxivId,
+    // JabRef 6.0 loses the group picked in its import dialog, so the entry names it too.
+    groups: JABREF_GROUP,
     file: `:https\\://arxiv.org/pdf/${arxivId}:PDF`,
     primaryclass: paper.primary_category,
     publisher: "arXiv",

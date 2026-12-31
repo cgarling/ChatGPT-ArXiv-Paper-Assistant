@@ -1,7 +1,6 @@
-import { hasModernArxivId, toBibtex } from "./bibtex.js";
+import { hasModernArxivId, JABREF_GROUP, toBibtex } from "./bibtex.js";
 
 const JABREF_URL = "http://localhost:23119";
-const JABREF_GROUP = "Preprint";
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const MATH_OPTIONS = {
   delimiters: [
