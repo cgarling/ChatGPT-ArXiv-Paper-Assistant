@@ -97,3 +97,5 @@ html[data-display-size="large"] { font-size: clamp(19px, calc(.4vw + 17px), 23px
 }
 
 @media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
+.paper-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.paper-action { padding: .3rem .8rem; border: 1px solid var(--accent); border-radius: .3rem; background: transparent; color: var(--accent); font-weight: 700; }

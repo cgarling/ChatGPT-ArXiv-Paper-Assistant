@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from arxiv_assistant.utils.utils import latex_text_to_unicode
 
 DATE_FILE = re.compile(r"^(\d{4}-\d{2}-\d{2})-output\.json$")
-SITE_FILES = ("index.html", "app.js", "styles.css")
+SITE_FILES = ("index.html", "app.js", "bibtex.js", "styles.css")
 AFFILIATION_WORDS = re.compile(r"\b(collaboration|consortium|university|universidad|université|universität|institute|instituto|institut|institution|observatory|observatorio|laboratory|laboratorio|lab|centre|center|department|departamento|college|academy|agency|agencies|survey|project|team)\b", re.IGNORECASE)
 PERSONAL_ANNOTATION = re.compile(r"^(?:jr\.?|sr\.?|i{2,4}|[a-z]|\d+)$|\b(?:orcid|corresponding author|co-?first author|equal contribution|contributed equally|deceased|present address|personal title|on behalf of)\b", re.IGNORECASE)
 INSTITUTIONAL_ACRONYM = re.compile(r"\b[A-Z][A-Z0-9]{1,}\b")

@@ -16,7 +16,7 @@ class BuildSiteTests(unittest.TestCase):
         self.output = self.scratch / "dist"
         self.source.mkdir(parents=True)
         self.site.mkdir()
-        for name in ("index.html", "app.js", "styles.css"):
+        for name in ("index.html", "app.js", "bibtex.js", "styles.css"):
             (self.site / name).write_text(name, encoding="utf-8")
 
     def tearDown(self):
