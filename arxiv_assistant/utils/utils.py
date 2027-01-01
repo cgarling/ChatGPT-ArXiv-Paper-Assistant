@@ -2,7 +2,7 @@ import dataclasses
 import json
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import List, Optional, Tuple, Union
 
 
@@ -20,6 +20,8 @@ class Paper:
     title: str
     abstract: str
     arxiv_id: str
+    # not compared, so the same paper from two feeds is still deduplicated
+    primary_category: str = field(default="", compare=False)
 
     # add a hash function using arxiv_id
     def __hash__(self):

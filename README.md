@@ -49,6 +49,12 @@ python -m http.server --directory dist 8000
 
 The build validates every dated JSON report, creates `dist/manifest.json`, and copies reports under `dist/data/`. Open `http://localhost:8000`; serving is required because the browser loads JSON with `fetch`.
 
+### Adding papers to JabRef
+
+Each paper has an **Add to JabRef** button, which needs JabRef 6.0 or later running with a library open and **Enable HTTP Server** (port 23119) ticked in its General preferences. The button skips papers whose arXiv ID is already in an open library and files new ones in the active library under the `Preprint` group. Tick **Skip import dialog for entries received from browser extensions** to import without a confirmation dialog. The first time you use the button on the published site, Chrome asks to allow access to your local device. **Copy BibTeX** works without JabRef.
+
+The port is set at the top of `site/app.js`, and the group and BibTeX fields in `site/bibtex.js`.
+
 ### Running locally
 
 The steps are generally the same as above, but you have to set up the environment via `requirements.txt`
